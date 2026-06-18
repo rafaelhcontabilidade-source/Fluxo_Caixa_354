@@ -1,0 +1,128 @@
+{
+  "_instrucoes": [
+    "DE-PARA: mapeamento exato do Plano de Contas para o grupo gerencial.",
+    "A busca ignora maiúsculas/minúsculas e acentos.",
+    "Para adicionar: coloque o nome exato do Plano de Contas e o grupo destino.",
+    "Planos não listados aqui vão automaticamente para 'Demais Despesas' (saída) ou 'Recebido Líquido' (entrada).",
+    "Grupos válidos: Recebido Líquido | Receita Financeira | Honorários Médicos |",
+    "  Despesas com Pessoal | Prestadores | Energia / Luz | Diesel / Grupo Gerador |",
+    "  Impostos e Taxas | Tributos / Depósito Judicial | Manutenção Ressonância |",
+    "  Contratos Fixos | Materiais Médicos | Gás Hélio | Distribuição de Lucros |",
+    "  Aquisição de Patrimônio | Demais Despesas"
+  ],
+
+  "transferencias_ignorar": [
+    "TRANSFERENCIA ENTRE CONTAS MESMA TITULARIDADE (CREDITO)",
+    "TRANSFERENCIA ENTRE CONTAS MESMA TITULARIDADE (ENTRADA)",
+    "TRANSFERENCIA ENTRE CONTAS MESMA TITULARIDADE (DEBITO)"
+  ],
+
+  "depara": {
+
+    "Mastercard":                                                          "Recebido Líquido",
+    "Especie":                                                             "Recebido Líquido",
+    "Elo":                                                                 "Recebido Líquido",
+    "Visa":                                                                "Recebido Líquido",
+    "Saude caixa":                                                         "Recebido Líquido",
+    "Recebimento antecipado":                                              "Recebido Líquido",
+    "Agmp samp":                                                           "Recebido Líquido",
+    "Caesan":                                                              "Recebido Líquido",
+    "Vivacom":                                                             "Recebido Líquido",
+    "Pix Depositos e transferencias bancarias":                            "Recebido Líquido",
+    "Postal saude":                                                        "Recebido Líquido",
+    "Cassi":                                                               "Recebido Líquido",
+    "Assefaz":                                                             "Recebido Líquido",
+    "Amex":                                                                "Recebido Líquido",
+    "Hipercard":                                                           "Recebido Líquido",
+    "Unimed":                                                              "Recebido Líquido",
+    "Affego":                                                              "Recebido Líquido",
+    "Epharma":                                                             "Recebido Líquido",
+    "Caeme":                                                               "Recebido Líquido",
+    "Acerto ING":                                                          "Recebido Líquido",
+    "Aluguel de máquinas de cartões":                                      "Recebido Líquido",
+    "Ipasgo":                                                              "Recebido Líquido",
+
+    "Juros":                                                               "Receita Financeira",
+
+    "Honorarios medicos":                                                  "Honorários Médicos",
+
+    "Salários":                                                            "Despesas com Pessoal",
+    "FGTS - Fundo de Garantia":                                            "Despesas com Pessoal",
+    "Rescisões":                                                           "Despesas com Pessoal",
+    "Saúde Ocupacional":                                                   "Despesas com Pessoal",
+    "Beneficios":                                                          "Despesas com Pessoal",
+    "Benefícios (plano de saúde, plano odontológico, seguro de vida e brindes)": "Despesas com Pessoal",
+    "Co-participação colaboradores (VR, VT, plano de saúde, plano odontológico e seguro de vida)": "Despesas com Pessoal",
+    "Uniformes e EPIS":                                                    "Despesas com Pessoal",
+    "Férias":                                                              "Despesas com Pessoal",
+    "13º Salario":                                                         "Despesas com Pessoal",
+    "Pro-labore":                                                          "Despesas com Pessoal",
+    "Vale Refeição e/ou Alimentação":                                      "Despesas com Pessoal",
+    "Vale Transporte":                                                     "Despesas com Pessoal",
+    "ENCARGOS SOCIAIS (GPS - IRRF)":                                       "Despesas com Pessoal",
+    "Taxa sobre estágio":                                                  "Despesas com Pessoal",
+    "Sindicatos":                                                          "Despesas com Pessoal",
+
+    "Prestadores (TI, Execucao de exame, enfermagem, PGT)":               "Prestadores",
+    "Prestadores (TI, Execucao de exame, Enfermagem)":                    "Prestadores",
+
+    "Energia ( luz )":                                                     "Energia / Luz",
+
+    "Diesel ( Grupo gerador)":                                             "Diesel / Grupo Gerador",
+
+    "Taxas":                                                               "Impostos e Taxas",
+    "ISS - Imposto sobre Serviços":                                        "Impostos e Taxas",
+    "IRPJ":                                                                "Impostos e Taxas",
+    "IRRF":                                                                "Impostos e Taxas",
+    "GPS":                                                                 "Impostos e Taxas",
+    "COFINS":                                                              "Impostos e Taxas",
+    "PIS":                                                                 "Impostos e Taxas",
+    "CSLL":                                                                "Impostos e Taxas",
+    "Pis, Cofins , Csll":                                                  "Impostos e Taxas",
+    "PIS COFINS UNIFICADO":                                                "Impostos e Taxas",
+    "IRPJ E CSLL TRIMESTRAL":                                              "Impostos e Taxas",
+    "IPTU":                                                                "Impostos e Taxas",
+    "ICMS":                                                                "Impostos e Taxas",
+    "IOF E IRRF SOBRE RENDIMENTOS":                                        "Impostos e Taxas",
+
+    "CSLL ou IRPJ (tributos trimestrais) - deposito judicial":             "Tributos / Depósito Judicial",
+
+    "Manut. Máquinas de Ressonância":                                      "Manutenção Ressonância",
+
+    "Contratos fixos":                                                     "Contratos Fixos",
+
+    "Mat /Med":                                                            "Materiais Médicos",
+    "Mat/Med":                                                             "Materiais Médicos",
+    "Contraste":                                                           "Materiais Médicos",
+
+    "Gas helio":                                                           "Gás Hélio",
+
+    "Distribuição de Lucros":                                              "Distribuição de Lucros",
+
+    "Aquisição de Patrimonio":                                             "Aquisição de Patrimônio",
+
+    "Despesas de apoio":                                                   "Demais Despesas",
+    "Material de Limpeza e conservação":                                   "Demais Despesas",
+    "Telefone e internet":                                                 "Demais Despesas",
+    "DESPESAS OPERACIONAIS":                                               "Demais Despesas",
+    "Limpeza e Conservação":                                               "Demais Despesas",
+    "Bens de consumo adquiridos":                                          "Demais Despesas",
+    "Manutenção peças e reparos":                                          "Demais Despesas",
+    "Fco Phillips 3t":                                                     "Demais Despesas",
+    "Repasse ing":                                                         "Demais Despesas",
+    "Descontos e perdas financeiras":                                      "Demais Despesas",
+    "Impressao de filmes":                                                 "Demais Despesas",
+    "Aluguel máquina de cartão":                                           "Demais Despesas",
+    "MÁQUINAS E EQUIPAMENTOS EM GERAL":                                    "Demais Despesas",
+    "DESPESAS ADMINISTRATIVAS 1":                                          "Demais Despesas",
+    "Diretoria":                                                           "Demais Despesas",
+    "Pagamento antecipado":                                                "Demais Despesas",
+    "Material de higiene e limpeza":                                       "Demais Despesas",
+    "Material de Apoio":                                                   "Demais Despesas",
+    "Despesas bancárias":                                                  "Demais Despesas",
+    "Material de Escritório":                                              "Demais Despesas",
+    "Material Gráfico":                                                    "Demais Despesas",
+    "Taxas Órgão Público (licenças, alvarás, certidões, certificações)":   "Demais Despesas",
+    "Água":                                                                "Demais Despesas"
+  }
+}
