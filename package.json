@@ -1,0 +1,20 @@
+{
+  "name": "fluxo-caixa-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard Executivo de Fluxo de Caixa Gerencial — FP&A Visão CFO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build.js",
+    "publicar": "node build.js && npx gh-pages -d public"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "netlify-cli": "^17.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

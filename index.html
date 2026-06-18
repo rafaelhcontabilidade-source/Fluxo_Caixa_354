@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo de Caixa Gerencial — FP&A</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+</head>
+<body>
+
+<div id="header">
+  <div>
+    <div class="titulo">Fluxo de Caixa Gerencial</div>
+    <div class="subtitulo">Dashboard FP&A &nbsp;|&nbsp; Visão CFO</div>
+  </div>
+  <div class="badge">354 — Ressonância</div>
+</div>
+
+<div id="filtros">
+  <label for="sel-ano">Ano:</label>
+  <select id="sel-ano"></select>
+
+  <label for="sel-mes">Mês:</label>
+  <select id="sel-mes">
+    <option value="0">Todos os meses</option>
+    <option value="1">Janeiro</option><option value="2">Fevereiro</option>
+    <option value="3">Março</option><option value="4">Abril</option>
+    <option value="5">Maio</option><option value="6">Junho</option>
+    <option value="7">Julho</option><option value="8">Agosto</option>
+    <option value="9">Setembro</option><option value="10">Outubro</option>
+    <option value="11">Novembro</option><option value="12">Dezembro</option>
+  </select>
+
+  <button class="btn btn-primary" id="btn-atualizar">
+    ↻ Atualizar dados
+  </button>
+
+  <div style="margin-left:auto;display:flex;align-items:center;gap:12px;">
+    <button class="btn" id="btn-classificacao" style="background:#e8f0fe;color:#1a3a6b;font-size:12px;">
+      ⚙ Regras de Classificação
+    </button>
+    <span id="ultima-atualizacao" style="font-size:11px;color:#94a3b8;"></span>
+  </div>
+</div>
+
+<!-- Modal Classificação -->
+<div id="modal-class" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;overflow-y:auto;">
+  <div style="background:#fff;max-width:860px;margin:40px auto;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);">
+    <div style="background:#0d2444;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:16px;font-weight:700;">⚙ Regras de Classificação Gerencial</div>
+        <div style="font-size:11px;color:#94b4e0;margin-top:2px;">Para alterar: edite o arquivo <strong>classificacao.json</strong> e rode <code>npm run publicar</code></div>
+      </div>
+      <button onclick="document.getElementById('modal-class').style.display='none'" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">✕</button>
+    </div>
+    <div style="padding:24px;">
+      <div id="modal-class-conteudo"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div id="alerta"></div>
+  <div id="loading"><div class="spinner"></div><br>Carregando dados…</div>
+
+  <div id="conteudo" style="display:none">
+
+    <!-- Cards KPI — Acumulado YTD -->
+    <div class="cards-row-titulo" id="titulo-ytd" style="display:none">
+      <span class="cards-row-badge ytd">▲ Acumulado YTD</span>
+    </div>
+    <div id="cards">
+      <div class="card verde">
+        <div class="card-label">Receitas YTD</div>
+        <div class="card-valor pos" id="kpi-receitas">—</div>
+        <div class="card-variacao" id="kpi-receitas-ah"></div>
+      </div>
+      <div class="card vermelho">
+        <div class="card-label">Despesas YTD</div>
+        <div class="card-valor neg" id="kpi-despesas">—</div>
+        <div class="card-variacao" id="kpi-despesas-ah"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Saldo Operacional YTD</div>
+        <div class="card-valor" id="kpi-saldo">—</div>
+        <div class="card-variacao" id="kpi-saldo-ah"></div>
+      </div>
+      <div class="card amarelo">
+        <div class="card-label">Margem de Caixa YTD</div>
+        <div class="card-valor" id="kpi-margem">—</div>
+        <div class="card-sub" id="kpi-margem-ant"></div>
+      </div>
+    </div>
+
+    <!-- Cards KPI — Mês selecionado -->
+    <div class="cards-row-titulo" id="titulo-mes" style="display:none">
+      <span class="cards-row-badge mes" id="titulo-mes-label">▼ Mês selecionado</span>
+    </div>
+    <div id="cards-mes" style="display:none">
+      <div class="card verde">
+        <div class="card-label" id="kpi-mes-rec-label">Receitas do Mês</div>
+        <div class="card-valor pos" id="kpi-mes-receitas">—</div>
+        <div class="card-variacao" id="kpi-mes-receitas-ah"></div>
+      </div>
+      <div class="card vermelho">
+        <div class="card-label" id="kpi-mes-desp-label">Despesas do Mês</div>
+        <div class="card-valor neg" id="kpi-mes-despesas">—</div>
+        <div class="card-variacao" id="kpi-mes-despesas-ah"></div>
+      </div>
+      <div class="card">
+        <div class="card-label" id="kpi-mes-saldo-label">Saldo Operacional do Mês</div>
+        <div class="card-valor" id="kpi-mes-saldo">—</div>
+        <div class="card-variacao" id="kpi-mes-saldo-ah"></div>
+      </div>
+      <div class="card amarelo">
+        <div class="card-label" id="kpi-mes-marg-label">Margem de Caixa do Mês</div>
+        <div class="card-valor" id="kpi-mes-margem">—</div>
+        <div class="card-sub" id="kpi-mes-margem-ant"></div>
+      </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div id="graficos">
+      <div class="secao" id="grafico-evolucao">
+        <div class="secao-titulo">Evolução Mensal — Receitas × Despesas × Saldo</div>
+        <div class="chart-wrap"><canvas id="chart-evolucao"></canvas></div>
+      </div>
+      <div class="secao" id="grafico-composicao">
+        <div class="secao-titulo">Composição das Despesas</div>
+        <div class="chart-wrap"><canvas id="chart-composicao"></canvas></div>
+      </div>
+      <div class="secao" id="grafico-comparativo">
+        <div class="secao-titulo">Comparativo Mensal — Ano Atual vs Anterior</div>
+        <div class="chart-wrap" style="height:220px"><canvas id="chart-comparativo"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Tabela executiva -->
+    <div class="secao">
+      <div class="secao-titulo">Demonstrativo Gerencial de Fluxo de Caixa</div>
+      <div class="tabela-wrap">
+        <table class="exec" id="tabela-exec">
+          <thead id="tabela-header"></thead>
+          <tbody id="tabela-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Análise CFO -->
+    <div class="secao" id="analise-cfo">
+      <div class="secao-titulo">Análise Automática — Visão CFO</div>
+      <div class="cfo-grid" id="cfo-grid"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>Dashboard FP&A · Fluxo de Caixa Gerencial · Dados lidos automaticamente de /data</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
